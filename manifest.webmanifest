@@ -1,0 +1,18 @@
+{
+  "name": "ডিজিটাল কাজ BD",
+  "short_name": "ডিজিটাল কাজ BD",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1423",
+  "theme_color": "#0b1423",
+  "description": "বাংলাদেশের ডিজিটাল সার্ভিস মার্কেটপ্লেস",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
