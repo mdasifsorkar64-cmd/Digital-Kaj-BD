@@ -15,7 +15,44 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Extract app module
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class ScriptParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.in_module = False
+                  self.parts = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script" and dict(attrs).get("type") == "module":
+                      self.in_module = True
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.in_module:
+                      self.in_module = False
+              def handle_data(self, data):
+                  if self.in_module:
+                      self.parts.append(data)
+          parser = ScriptParser()
+          parser.feed(Path("index.html").read_text(encoding="utf-8"))
+          source = "".join(parser.parts).strip()
+          if not source:
+              raise SystemExit("No JavaScript module found in index.html")
+          Path("/tmp/app.mjs").write_text(source, encoding="utf-8")
+          PY
+      - name: Check JavaScript syntax
+        run: node --check /tmp/app.mjs
+      - name: Check PWA manifest JSON
+        run: python3 -m json.tool manifest.webmanifest >/dev/null
+
   deploy:
+    needs: check
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
