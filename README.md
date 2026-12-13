@@ -39,3 +39,6 @@ No real payment collection or automatic payout is enabled yet. Do not accept cus
 
 ## Credit
 Power by : MD ASIF SORKAR
+
+
+<!-- Deployment check: Pages source configured via GitHub Actions. -->
