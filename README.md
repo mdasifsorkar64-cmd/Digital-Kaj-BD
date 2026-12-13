@@ -21,6 +21,9 @@
 
 The frontend uses the Supabase publishable key, which is intended for public clients. Never put a Supabase service-role/secret key, database password, payment secret, or private token in frontend files.
 
+## Bengali setup guide
+See [SETUP-BN.md](./SETUP-BN.md) for the GitHub Pages setup, Supabase redirect URL configuration, and first admin account steps.
+
 ## Deploy
 This is a static website. Deploy the repository root to Cloudflare Pages or another static host. Build command: none. Output directory: `/`.
 
